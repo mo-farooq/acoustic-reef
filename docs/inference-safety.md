@@ -56,5 +56,4 @@ Tests need neither TensorFlow nor the SurfPerch download. Small synthetic arrays
 - **Provenance:** the training data, date and labels behind the stored classifier and `embeddings.csv` are not documented in the repo. Whether the embeddings are genuine SurfPerch output is unverified here.
 - **Label definitions:** how `healthy`, `degraded` and `anthrophony` were assigned is undocumented; they may encode recording location rather than ecological state.
 - **Other dashboard text:** insight text generated in `src/utils/acoustic_map_enhancements.py` and static explanatory text in `dashboard/app.py` still use "healthy/degraded reef" wording; it was not audited line by line.
-- **Docs from PR #1** (`docs/prototype-audit.md`, `docs/architecture-and-scope.md`, `docs/research-status.md`, `README.md`) are not on `main`. After PR #1 merges they need a follow-up edit to describe the changes above.
 - **Not done:** Lizard Island training pipeline, grouped (site/recorder/time) evaluation and calibration are out of scope.

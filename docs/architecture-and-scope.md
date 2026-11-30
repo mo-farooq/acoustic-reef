@@ -2,7 +2,7 @@
 
 ## Existing prototype
 
-The current codebase contains a Streamlit application, SurfPerch integration, scikit-learn classifier utilities, exploratory UMAP/acoustic-map utilities, notebooks and stored artifacts. These were developed in the original hackathon/prototype phase and are retained for continuity.
+The current codebase contains a Streamlit application, fail-closed SurfPerch/classifier inference loaders (see [docs/inference-safety.md](inference-safety.md)), scikit-learn classifier utilities, exploratory UMAP/acoustic-map utilities, notebooks, automated unit tests (`tests/`), and stored artifacts. These were developed in the hackathon/prototype phase and are retained for continuity.
 
 ## Research workspace separation
 

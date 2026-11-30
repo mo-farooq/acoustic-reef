@@ -6,6 +6,8 @@
 
 This document reviews the original hackathon/prototype implementation. It is not a review of E0/E1 audit scripts in the private research workspace.
 
+> **Remediation status (PR #4, merged 2026-11-30):** Both P0 findings (synthetic/mock fallback paths and synthetic notebook rows), the P1 positional feature/label join fallback, the P1 `anthrophony` -> `Degraded` mapping, and the P2 missing automated `tests/` suite have been resolved in [docs/inference-safety.md](inference-safety.md) and [CHANGELOG.md](../CHANGELOG.md). Remaining open items: P1 random split/CV evaluation, artifact provenance/size, and monolithic `dashboard/app.py` structure.
+
 ## Executive assessment
 
 The repository contains a substantial prototype: a Streamlit dashboard, SurfPerch integration, classifier utilities, notebooks, precomputed embeddings, serialized classifiers and UMAP artifacts. The most important improvement is not a cosmetic rewrite. It is to make the boundary between **prototype/demo inference** and **scientifically validated research** explicit, and to prevent synthetic fallback paths from being mistaken for model predictions.

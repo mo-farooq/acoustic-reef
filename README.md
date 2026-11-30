@@ -55,22 +55,26 @@ See the detailed E0/E1 reports in the research workspace. Only audited reports a
 
 ```text
 .
-├── dashboard/              # Original Streamlit prototype
+├── dashboard/              # Streamlit prototype (fail-closed inference + DEMO sample)
 ├── data/                   # Existing project data artifacts; check provenance before reuse
 ├── models/                 # Existing prototype model artifacts
 ├── notebooks/              # Exploratory/model-development notebooks
 ├── src/
 │   ├── audio/              # Audio utilities
 │   ├── models/             # SurfPerch and classifier code
-│   └── utils/              # Configuration and utilities
+│   ├── utils/              # Configuration and utilities
+│   ├── dashboard_inference.py
+│   ├── inference.py
+│   └── real_model_loader.py
 ├── experiments/            # Research audit reports and reproducible research scripts
-├── docs/                   # Architecture, provenance, limitations and research status
-├── tests/                  # Automated tests
+├── docs/                   # Architecture, provenance, inference safety, audit & research status
+├── tests/                  # Automated unit/workflow tests (51 pytest tests)
 ├── requirements.txt
+├── requirements-dev.txt    # Lightweight test dependencies (no TensorFlow required)
 └── README.md
 ```
 
-The original prototype directories and files are retained. The research work is being separated from exploratory application code so that prototype predictions are not confused with confirmatory research results.
+The original prototype artifacts are retained, with inference-safety guardrails documented in [docs/inference-safety.md](docs/inference-safety.md) so missing models fail closed and static landing samples are clearly marked `DEMO`. The research work is being separated from exploratory application code so that prototype predictions are not confused with confirmatory research results.
 
 ## Prototype setup
 
@@ -85,6 +89,15 @@ python -m venv .venv
 
 pip install -r requirements.txt
 streamlit run dashboard/app.py
+```
+
+### Running automated tests
+
+The test suite verifies inference fail-closed behavior, SurfPerch output validation, label joins, and training guardrails without requiring TensorFlow or audio downloads:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
 Model assets and data artifacts in this repository were created during the earlier prototype workflow. Their provenance, training split, label definitions and compatibility must be checked before treating their predictions or reported metrics as scientifically validated.
